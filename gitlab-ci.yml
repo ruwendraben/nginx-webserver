@@ -1,0 +1,17 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  image: amazonlinux:2
+  before_script:
+    - yum install -y python3-pip
+    - pip3 install --upgrade awscli
+  script:
+    - aws cloudformation deploy \
+        --stack-name NginxWebServerStackTest \
+        --template-file ec2-webserver.yaml \
+        --capabilities CAPABILITY_IAM \
+        --parameter-overrides KeyName=london-ec2 InstanceType=t3.micro
+  only:
+    - main
