@@ -13,10 +13,7 @@ deploy:
     - export AWS_DEFAULT_REGION=eu-west-1
     - aws sts get-caller-identity
   script:
-    - aws cloudformation deploy \
-        --stack-name NginxWebServerStackTest \
-        --template-file webserver.yaml \
-        --parameter-overrides KeyName=london-ec2 InstanceType=t3.micro \
-        --capabilities CAPABILITY_IAM
+    - aws cloudformation deploy --stack-name NginxWebServerStackTest --template-file webserver.yaml --parameter-overrides KeyName=london-ec2 InstanceType=t3.micro --capabilities CAPABILITY_IAM
+
   only:
     - main
