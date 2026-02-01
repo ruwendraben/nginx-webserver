@@ -16,4 +16,20 @@ deploy:
     - aws cloudformation deploy --stack-name NginxWebServerStackTest --template-file webserver.yaml --parameter-overrides KeyName=london-ec2 InstanceType=t3.micro --capabilities CAPABILITY_IAM
 
   only:
+    - main  
+
+destroy:
+  stage: deploy
+  image: amazonlinux:2
+  when: manual
+  before_script:
+    - yum install -y unzip curl
+    - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    - unzip awscliv2.zip
+    - ./aws/install
+    - export AWS_DEFAULT_REGION=eu-west-1
+    - aws sts get-caller-identity
+  script:
+    - aws cloudformation delete-stack --stack-name NginxWebServerStackTest
+  only:
     - main
