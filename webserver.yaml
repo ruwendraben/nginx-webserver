@@ -26,7 +26,7 @@ Resources:
 
   WebServerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
-    DeletionPolicy: Retain
+    DeletionPolicy: Delete
     Properties:
       GroupDescription: Allow HTTP and SSH
       SecurityGroupIngress:
@@ -44,7 +44,7 @@ Resources:
 
   WebServerInstance:
     Type: AWS::EC2::Instance
-    DeletionPolicy: Retain
+    DeletionPolicy: Delete
     Properties:
       InstanceType: !Ref InstanceType
       KeyName: !Ref KeyName
