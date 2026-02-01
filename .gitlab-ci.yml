@@ -32,7 +32,6 @@ destroy:
     - aws --version
     - aws sts get-caller-identity
   script:
-    - aws cloudformation delete-stack --stack-name NginxWebServerStackTest \
-      --region eu-west-1
+    - aws cloudformation delete-stack --stack-name NginxWebServerStackTest --region eu-west-1
   only:
     - main
